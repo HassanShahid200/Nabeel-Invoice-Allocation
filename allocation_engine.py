@@ -1,17 +1,17 @@
 """Original V7 allocation and export logic, unchanged; no desktop UI."""
-from __future__ import annotations
+# from __future__ import annotations
 
-import csv
-import math
-import random
-import re
-import zipfile
-from dataclasses import dataclass
-from datetime import date, datetime, timedelta
-from decimal import Decimal, InvalidOperation, ROUND_DOWN, ROUND_HALF_UP
-from pathlib import Path
-from typing import List, Optional, Sequence
-from xml.sax.saxutils import escape
+# import csv
+# import math
+# import random
+# import re
+# import zipfile
+# from dataclasses import dataclass
+# from datetime import date, datetime, timedelta
+# from decimal import Decimal, InvalidOperation, ROUND_DOWN, ROUND_HALF_UP
+# from pathlib import Path
+# from typing import List, Optional, Sequence
+# from xml.sax.saxutils import escape
 
 
 DEFAULT_MAX_AMOUNT = Decimal("25000")
