@@ -9,6 +9,25 @@ import streamlit as st
 
 st.set_page_config(page_title="Allocation Generator", page_icon="📊", layout="wide")
 
+# Apply before the subscription check so the toolbar is hidden in both states.
+st.markdown(
+    """
+    <style>
+        header[data-testid="stHeader"],
+        [data-testid="stToolbar"],
+        [data-testid="stAppToolbar"],
+        [data-testid="stDecoration"],
+        [data-testid="stStatusWidget"],
+        #MainMenu,
+        .stAppDeployButton,
+        footer {
+            display: none !important;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # Set True to show the subscription notice to everyone using this app.
 # Set False and uncomment ALL five imports above to enable the app again.
 SUBSCRIPTION_REQUIRED = False
