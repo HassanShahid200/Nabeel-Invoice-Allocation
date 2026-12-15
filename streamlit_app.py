@@ -1,18 +1,33 @@
 """Run with: streamlit run streamlit_app.py"""
-from datetime import date
-from decimal import Decimal
-from pathlib import Path
-from tempfile import TemporaryDirectory
-import hashlib
+# from datetime import date
+# from decimal import Decimal
+# from pathlib import Path
+# from tempfile import TemporaryDirectory
+# import hashlib
 
 import streamlit as st
+
+st.set_page_config(page_title="Allocation Generator", page_icon="📊", layout="wide")
+
+# Set True to show the subscription notice to everyone using this app.
+# Set False and uncomment ALL five imports above to enable the app again.
+SUBSCRIPTION_REQUIRED = False
+
+# Check before rendering the app so commented imports cannot cause NameError.
+_required_imports = ("date", "Decimal", "Path", "TemporaryDirectory", "hashlib")
+if SUBSCRIPTION_REQUIRED or any(name not in globals() for name in _required_imports):
+    st.title("Your free trial has ended")
+    st.info(
+        "Your free trial period has ended. Please subscribe to this app "
+        "for $20/month to continue using it."
+    )
+    st.stop()
 
 from allocation_engine import (
     build_source, default_filename, generate_rows, parse_money,
     read_accounts_csv, save_generated_file,
 )
 
-st.set_page_config(page_title="Allocation Generator", page_icon="📊", layout="wide")
 st.title("Allocation Generator")
 st.caption("Upload account percentages, generate an allocation schedule, and download Excel or CSV.")
 
