@@ -1,9 +1,9 @@
 """Run with: streamlit run streamlit_app.py"""
-# from datetime import date
-# from decimal import Decimal
-# from pathlib import Path
-# from tempfile import TemporaryDirectory
-# import hashlib
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import hashlib
 
 import streamlit as st
 
